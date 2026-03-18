@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты по первой помощи | МЧС России</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0b2b4d 0%, #1e3c72 100%);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+            border-bottom: 5px solid #ffd700;
+        }
+        
+        .header::before {
+            content: "⛑️";
+            font-size: 8em;
+            position: absolute;
+            right: 30px;
+            bottom: 10px;
+            opacity: 0.1;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.4em;
+            opacity: 0.95;
+            max-width: 70%;
+        }
+        
+        .mchs-badge {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            margin-top: 25px;
+            font-weight: 500;
+            font-size: 1em;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .breadcrumbs {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 2px solid #dee2e6;
+            font-size: 1.1em;
+        }
+        
+        .breadcrumbs span {
+            color: #2a5298;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+        
+        .instructions {
+            background: #e8f4fd;
+            border-left: 8px solid #2a5298;
+            padding: 30px 40px;
+            margin: 0;
+        }
+        
+        .instructions h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions h3::before {
+            content: "📋";
+            font-size: 1.5em;
+        }
+        
+        .instructions ul {
+            padding-left: 30px;
+            color: #2c3e50;
+        }
+        
+        .instructions li {
+            margin: 15px 0;
+            font-size: 1.2em;
+            line-height: 1.5;
+        }
+        
+        .stats-bar {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 2px solid #b8d4f0;
+        }
+        
+        .stats-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2em;
+            background: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stats-number {
+            background: #2a5298;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .reset-all-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(220,53,69,0.3);
+        }
+        
+        .reset-all-btn:hover {
+            background: #c82333;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(220,53,69,0.5);
+        }
+        
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 40px;
+            background: #f5f7fa;
+        }
+        
+        .test-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border-left: 8px solid #2a5298;
+            border-bottom: 3px solid #e9ecef;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .test-card::before {
+            content: "⚕️";
+            font-size: 5em;
+            position: absolute;
+            right: 10px;
+            bottom: -10px;
+            opacity: 0.1;
+            transform: rotate(10deg);
+        }
+        
+        .test-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-left-color: #ffd700;
+        }
+        
+        .test-card.completed {
+            border-left-color: #28a745;
+            background: #f8fff8;
+        }
+        
+        .test-card.completed::before {
+            content: "✅";
+            opacity: 0.15;
+        }
+        
+        .test-card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 700;
+            padding-right: 40px;
+        }
+        
+        .test-card p {
+            color: #6c757d;
+            font-size: 1em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .test-card .status {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .status.not-started {
+            background: #e9ecef;
+            color: #495057;
+        }
+        
+        .status.completed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .test-card .score-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffc107;
+            color: #1e3c72;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 2px 8px rgba(255,193,7,0.3);
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 25px 40px;
+            text-align: center;
+            border-top: 2px solid #dee2e6;
+            color: #6c757d;
+            font-size: 1em;
+        }
+        
+        .footer strong {
+            color: #2a5298;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            .header p {
+                font-size: 1.1em;
+                max-width: 100%;
+            }
+            .tests-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .stats-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .stats-item {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛑️ Тесты по первой помощи</h1>
+            <p>Полный курс из 20 тестов на основе официальной памятки МЧС России (2024)</p>
+            <div class="mchs-badge">
+                Министерство РФ по делам гражданской обороны, чрезвычайным ситуациям и ликвидации последствий стихийных бедствий
+            </div>
+        </div>
+        
+        <div class="breadcrumbs">
+            <span>🏠 Главная страница — все тесты</span>
+        </div>
+        
+        <div class="instructions">
+            <h3>Как работать с тестами</h3>
+            <ul>
+                <li><strong>20 тестов</strong> — каждый содержит 10 вопросов по конкретной теме</li>
+                <li><strong>Разные форматы:</strong> одиночный выбор, множественный выбор, соответствие, пропущенное слово, числовой ответ, последовательность</li>
+                <li><strong>Проверка:</strong> после ответа нажмите "Проверить" — увидите правильный ответ и пояснение</li>
+                <li><strong>Результат:</strong> в конце теста нажмите "Показать результат" — узнаете свой балл</li>
+                <li><strong>Порог сдачи:</strong> 8 и более правильных ответов — тест считается пройденным</li>
+                <li><strong>Прогресс сохраняется</strong> в вашем браузере — можно возвращаться позже</li>
+            </ul>
+        </div>
+        
+        <div class="stats-bar" id="stats-bar">
+            <div class="stats-item">
+                <span>📊 Всего тестов:</span>
+                <span class="stats-number" id="total-tests">20</span>
+            </div>
+            <div class="stats-item">
+                <span>✅ Пройдено:</span>
+                <span class="stats-number" id="completed-tests">0</span>
+            </div>
+            <div class="stats-item">
+                <span>📈 Прогресс:</span>
+                <span class="stats-number" id="progress-percent">0%</span>
+            </div>
+            <button class="reset-all-btn" onclick="resetAllProgress()">🔄 Сбросить весь прогресс</button>
+        </div>
+        
+        <div class="tests-grid" id="tests-grid">
+            <!-- Карточки тестов будут добавлены через JavaScript -->
+        </div>
+        
+        <div class="footer">
+            © <strong>ФГБУ «ЦЭПП МЧС РОССИИ»</strong>, 2024. Все материалы основаны на официальной памятке МЧС.<br>
+            Тесты разработаны для самопроверки и закрепления знаний по первой помощи.
+        </div>
+    </div>
+
+    <script>
+        // Данные всех 20 тестов для главной страницы
+        const testsInfo = [
+            { 
+                id: 1, 
+                title: "Тест №1. Общие принципы и вызов помощи", 
+                description: "Организационные моменты, алгоритм осмотра, вызов скорой помощи",
+                icon: "📞"
+            },
+            { 
+                id: 2, 
+                title: "Тест №2. Сердечно-легочная реанимация (СЛР)", 
+                description: "Базовая сердечно-легочная реанимация",
+                icon: "❤️"
+            },
+            { 
+                id: 3, 
+                title: "Тест №3. Инородное тело дыхательных путей (Взрослые)", 
+                description: "Приемы удаления инородного тела у взрослых",
+                icon: "🫁"
+            },
+            { 
+                id: 4, 
+                title: "Тест №4. Инородное тело (Особые случаи)", 
+                description: "Помощь беременным, тучным людям и детям",
+                icon: "👶"
+            },
+            { 
+                id: 5, 
+                title: "Тест №5. Подробный осмотр пострадавшего", 
+                description: "Алгоритм и правила проведения системного осмотра",
+                icon: "🔍"
+            },
+            { 
+                id: 6, 
+                title: "Тест №6. Травма головы", 
+                description: "Первая помощь при ранениях и травмах головы",
+                icon: "🪖"
+            },
+            { 
+                id: 7, 
+                title: "Тест №7. Травмы глаз и носа", 
+                description: "Помощь при повреждениях глаз и носовых кровотечениях",
+                icon: "👁️"
+            },
+            { 
+                id: 8, 
+                title: "Тест №8. Травма шеи и позвоночника", 
+                description: "Помощь при повреждениях шейного отдела и позвоночника",
+                icon: "🦴"
+            },
+            { 
+                id: 9, 
+                title: "Тест №9. Ранение грудной клетки", 
+                description: "Помощь при открытом пневмотораксе и ранениях груди",
+                icon: "🫀"
+            },
+            { 
+                id: 10, 
+                title: "Тест №10. Травма живота", 
+                description: "Помощь при открытых и закрытых травмах живота",
+                icon: "🥩"
+            },
+            { 
+                id: 11, 
+                title: "Тест №11. Травмы конечностей. Кровотечение", 
+                description: "Остановка кровотечения при травмах конечностей",
+                icon: "🩸"
+            },
+            { 
+                id: 12, 
+                title: "Тест №12. Травмы конечностей. Иммобилизация", 
+                description: "Правила наложения шин при переломах",
+                icon: "🩼"
+            },
+            { 
+                id: 13, 
+                title: "Тест №13. Отравления через рот и дыхательные пути", 
+                description: "Первая помощь при различных путях попадания яда",
+                icon: "☠️"
+            },
+            { 
+                id: 14, 
+                title: "Тест №14. Поражение глаз и химические ожоги", 
+                description: "Первая помощь при попадании веществ в глаза",
+                icon: "🧪"
+            },
+            { 
+                id: 15, 
+                title: "Тест №15. Термические ожоги", 
+                description: "Помощь при ожогах и пожаре",
+                icon: "🔥"
+            },
+            { 
+                id: 16, 
+                title: "Тест №16. Тепловой удар и переохлаждение", 
+                description: "Помощь при нарушениях теплового баланса",
+                icon: "🌡️"
+            },
+            { 
+                id: 17, 
+                title: "Тест №17. Поражение электрическим током", 
+                description: "Действия на месте происшествия с электротравмой",
+                icon: "⚡"
+            },
+            { 
+                id: 18, 
+                title: "Тест №18. Укусы животных и насекомых", 
+                description: "Первая помощь при укусах змей, насекомых",
+                icon: "🐍"
+            },
+            { 
+                id: 19, 
+                title: "Тест №19. Неотложные состояния", 
+                description: "Помощь при обмороке и судорожных состояниях",
+                icon: "😵"
+            },
+            { 
+                id: 20, 
+                title: "Тест №20. Особые состояния и положения", 
+                description: "Помощь при заболеваниях, оптимальные положения",
+                icon: "🛏️"
+            }
+        ];
+
+        // Загрузка результатов из localStorage
+        function loadResults() {
+            const saved = localStorage.getItem('firstAidTestResults');
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        // Сохранение результатов (общая статистика)
+        function saveAllResults(results) {
+            localStorage.setItem('firstAidTestResults', JSON.stringify(results));
+            updateStats();
+            renderTests();
+        }
+
+        // Обновление статистики
+        function updateStats() {
+            const results = loadResults();
+            const completed = Object.values(results).filter(r => r.completed).length;
+            const percent = Math.round((completed / 20) * 100);
+            
+            document.getElementById('completed-tests').textContent = completed;
+            document.getElementById('progress-percent').textContent = percent + '%';
+        }
+
+        // Сброс всего прогресса
+        window.resetAllProgress = function() {
+            if (confirm('Вы уверены, что хотите сбросить прогресс по ВСЕМ тестам?')) {
+                localStorage.removeItem('firstAidTestResults');
+                updateStats();
+                renderTests();
+                
+                // Показать уведомление
+                alert('✅ Весь прогресс сброшен. Тесты можно начинать заново.');
+            }
+        };
+
+        // Отображение карточек тестов
+        function renderTests() {
+            const grid = document.getElementById('tests-grid');
+            const results = loadResults();
+            
+            grid.innerHTML = '';
+            
+            testsInfo.forEach(test => {
+                const result = results[test.id];
+                const completed = result && result.completed;
+                const score = result ? result.score : 0;
+                
+                const card = document.createElement('a');
+                card.href = `test-${test.id}.html`;
+                card.className = `test-card ${completed ? 'completed' : ''}`;
+                
+                const statusClass = completed ? 'completed' : 'not-started';
+                let statusText = completed ? '✓ Пройден' : 'Не начат';
+                
+                // Если есть результат, но не пройден (меньше 8)
+                if (result && !completed) {
+                    statusText = `❌ Не пройден (${result.score}/10)`;
+                }
+                
+                let scoreHtml = '';
+                if (completed && score) {
+                    scoreHtml = `<span class="score-badge">✅ ${score}/10</span>`;
+                } else if (result && !completed) {
+                    scoreHtml = `<span class="score-badge" style="background: #dc3545; color: white;">${score}/10</span>`;
+                }
+                
+                card.innerHTML = `
+                    <h3>${test.icon} ${test.title}</h3>
+                    ${scoreHtml}
+                    <p>${test.description}</p>
+                    <span class="status ${statusClass}">${statusText}</span>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Проверка наличия всех файлов тестов
+        function checkTestFiles() {
+            // Это просто информационная функция для разработчика
+            console.log('Главная страница загружена. Доступны тесты 1-20.');
+            console.log('Убедитесь, что файлы test-1.html ... test-20.html находятся в той же папке.');
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTests();
+            updateStats();
+            checkTestFiles();
+        });
+    </script>
+</body>
+</html>

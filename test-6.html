@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест №6 - Травма головы | МЧС России</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0b2b4d 0%, #1e3c72 100%);
+            color: white;
+            padding: 25px 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .breadcrumbs {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 1em;
+        }
+        
+        .breadcrumbs a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+        
+        .breadcrumbs span {
+            color: #6c757d;
+        }
+        
+        .test-page {
+            padding: 30px;
+            background: white;
+        }
+        
+        .back-to-main {
+            margin-bottom: 20px;
+        }
+        
+        .back-btn {
+            background: white;
+            border: 2px solid #2a5298;
+            color: #2a5298;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .back-btn:hover {
+            background: #2a5298;
+            color: white;
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .test-header h2 {
+            color: #1e3c72;
+            font-size: 1.8em;
+        }
+        
+        .progress-badge {
+            background: #2a5298;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #2a5298;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .fill-blank {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            margin: 10px 0;
+        }
+        
+        .fill-blank:focus {
+            border-color: #2a5298;
+            outline: none;
+        }
+        
+        .match-question {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        
+        .match-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .match-item {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .match-arrow {
+            font-size: 1.3em;
+            color: #6c757d;
+        }
+        
+        .match-input {
+            width: 70px;
+            padding: 10px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .sequence-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+        
+        .sequence-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .sequence-number {
+            width: 35px;
+            height: 35px;
+            background: #2a5298;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .sequence-item .match-item {
+            flex: 1;
+            margin: 0;
+            min-width: 250px;
+        }
+        
+        .sequence-select {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+        
+        .question-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #dee2e6;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .check-btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .check-btn:hover {
+            background: #1e3c72;
+        }
+        
+        .explanation {
+            background: #e7f3ff;
+            border-left: 5px solid #2a5298;
+            padding: 15px 20px;
+            margin-top: 15px;
+            border-radius: 0 8px 8px 0;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .test-footer {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: white;
+            border: 2px solid #2a5298;
+            color: #2a5298;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .test-btn:hover {
+            background: #2a5298;
+            color: white;
+        }
+        
+        .test-btn.primary {
+            background: #2a5298;
+            color: white;
+        }
+        
+        .test-btn.primary:hover {
+            background: #1e3c72;
+            border-color: #1e3c72;
+        }
+        
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .reset-btn:hover {
+            background: #c82333;
+        }
+        
+        .score-display {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 30px 0;
+            text-align: center;
+            padding: 20px;
+            background: #f0f7ff;
+            border-radius: 12px;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            color: #856404;
+        }
+        
+        .note strong {
+            color: #856404;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            color: #721c24;
+        }
+        
+        .head-injury {
+            background: #e7f3ff;
+            border-left: 5px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            .test-header h2 {
+                font-size: 1.4em;
+            }
+            .match-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .match-arrow {
+                transform: rotate(90deg);
+                text-align: center;
+            }
+            .sequence-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .sequence-select {
+                width: 100%;
+            }
+            .test-footer {
+                flex-direction: column;
+            }
+            .test-footer button, .test-footer a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛑️ Тесты по первой помощи</h1>
+            <p>На основе официальной памятки МЧС России (2024)</p>
+        </div>
+        
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> → <span>Тест №6. Травма головы</span>
+        </div>
+        
+        <div class="test-page">
+            <div class="back-to-main">
+                <a href="index.html" class="back-btn">← На главную страницу</a>
+            </div>
+            
+            <div class="note">
+                <strong>ℹ️ В этом тесте 10 вопросов.</strong> После ответа нажимайте "Проверить". 
+                В конце нажмите "Показать результат". Тест считается пройденным при 8 и более правильных ответах.
+            </div>
+            
+            <div class="head-injury">
+                <strong>🧠 Важно при травме головы:</strong> Главное — остановить кровотечение и контролировать сознание и дыхание. При рвоте — повернуть голову набок.
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Запрещено:</strong> Давать обезболивающие — это может смазать клиническую картину и затруднить диагностику!
+            </div>
+            
+            <div class="test-header">
+                <h2>Тест №6. Травма головы</h2>
+                <div class="progress-badge">Вопросов: 10</div>
+            </div>
+            
+            <div id="questions-container"></div>
+            
+            <div class="test-footer">
+                <a href="index.html" class="test-btn">← На главную</a>
+                <button class="test-btn primary" onclick="calculateScore()">Показать результат</button>
+                <button class="reset-btn" onclick="resetTest()">Сбросить ответы</button>
+            </div>
+            
+            <div id="score-display" class="score-display"></div>
+        </div>
+    </div>
+
+    <script>
+        // Данные теста №6
+        const testData = {
+            id: 6,
+            title: "Тест №6. Травма головы",
+            description: "Первая помощь при ранениях и травмах головы",
+            questions: [
+                // Вопрос 6.1 - Одиночный выбор
+                {
+                    type: "single",
+                    text: "Как правильно остановить кровотечение из раны на голове?",
+                    options: [
+                        "Наложить жгут на шею",
+                        "Прямым давлением на рану и наложением давящей повязки",
+                        "Промыть рану водой с мылом",
+                        "Запрокинуть голову назад"
+                    ],
+                    correct: 1 // "Прямым давлением на рану и наложением давящей повязки"
+                },
+                
+                // Вопрос 6.2 - Одиночный выбор
+                {
+                    type: "single",
+                    text: "В каком положении должен передвигаться пострадавший с травмой головы?",
+                    options: [
+                        "Самостоятельно, держась за голову",
+                        "Лежа на твердых носилках",
+                        "Только за руку с сопровождающим",
+                        "В положении сидя с высоко поднятой головой"
+                    ],
+                    correct: 2 // "Только за руку с сопровождающим"
+                },
+                
+                // Вопрос 6.3 - Множественный выбор
+                {
+                    type: "multiple",
+                    text: "При каких условиях пострадавшему с травмой головы придают устойчивое боковое положение?",
+                    options: [
+                        "При обильном кровотечении из раны",
+                        "После восстановления дыхания, если оно было нарушено",
+                        "Если дыхание сохранено, но пострадавший без сознания",
+                        "Только при переломе основания черепа"
+                    ],
+                    correct: [1, 2] // индексы правильных ответов
+                },
+                
+                // Вопрос 6.4 - Одиночный выбор
+                {
+                    type: "single",
+                    text: "Что необходимо контролировать у пострадавшего с травмой головы до прибытия скорой?",
+                    options: [
+                        "Артериальное давление",
+                        "Наличие сознания и дыхания",
+                        "Температуру тела",
+                        "Реакцию зрачков"
+                    ],
+                    correct: 1 // "Наличие сознания и дыхания"
+                },
+                
+                // Вопрос 6.5 - Пропущенное слово
+                {
+                    type: "fill",
+                    text: "При отсутствии признаков жизни у пострадавшего с травмой головы необходимо приступить к ___________________.",
+                    correct: "сердечно-легочной реанимации"
+                },
+                
+                // Вопрос 6.6 - Одиночный выбор
+                {
+                    type: "single",
+                    text: "Можно ли давать обезболивающее пострадавшему с травмой головы?",
+                    options: [
+                        "Да, в любом случае",
+                        "Нет, это может смазать клиническую картину",
+                        "Да, если очень сильная боль",
+                        "Только парацетамол"
+                    ],
+                    correct: 1 // "Нет, это может смазать клиническую картину"
+                },
+                
+                // Вопрос 6.7 - Одиночный выбор
+                {
+                    type: "single",
+                    text: "Что делать, если у пострадавшего с травмой головы началась рвота?",
+                    options: [
+                        "Усадить пострадавшего",
+                        "Повернуть голову набок, чтобы рвотные массы не попали в дыхательные пути",
+                        "Запрокинуть голову назад",
+                        "Дать противорвотное средство"
+                    ],
+                    correct: 1 // "Повернуть голову набок, чтобы рвотные массы не попали в дыхательные пути"
+                },
+                
+                // Вопрос 6.8 - Одиночный выбор
+                {
+                    type: "single",
+                    text: "Нужно ли вызывать скорую помощь, если пострадавший ударился головой, но находится в сознании и чувствует себя нормально?",
+                    options: [
+                        "Нет, если нет жалоб",
+                        "Желательно, так как симптомы могут проявиться позже",
+                        "Только если это пожилой человек",
+                        "Только если это ребенок"
+                    ],
+                    correct: 1 // "Желательно, так как симптомы могут проявиться позже"
+                },
+                
+                // Вопрос 6.9 - Соответствие
+                {
+                    type: "match",
+                    text: "Соотнесите состояние с действием. (Введите букву: А или Б)",
+                    left: ["1. Пострадавший без сознания, дыхание есть", "2. Пострадавший без сознания, дыхания нет"],
+                    right: [
+                        "А. Начать СЛР",
+                        "Б. Придать устойчивое боковое положение"
+                    ],
+                    correct: ["1-Б", "2-А"]
+                },
+                
+                // Вопрос 6.10 - Одиночный выбор
+                {
+                    type: "single",
+                    text: "Что делать, если кровотечение из раны головы не останавливается давящей повязкой?",
+                    options: [
+                        "Снять повязку и наложить новую",
+                        "Наложить еще одну повязку поверх первой, усиливая давление",
+                        "Наложить жгут",
+                        "Зажать пальцами артерию"
+                    ],
+                    correct: 1 // "Наложить еще одну повязку поверх первой, усиливая давление"
+                }
+            ]
+        };
+
+        // Загрузка результатов из localStorage
+        function loadResults() {
+            const saved = localStorage.getItem('firstAidTestResults');
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        // Сохранение результатов
+        function saveResult(score, total, passed) {
+            const results = loadResults();
+            results[testData.id] = {
+                score: score,
+                total: total,
+                completed: passed,
+                date: new Date().toISOString()
+            };
+            localStorage.setItem('firstAidTestResults', JSON.stringify(results));
+        }
+
+        // Рендер теста
+        function renderTest() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            testData.questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `q-${index}`;
+                
+                let questionHtml = `<div class="question-text">${index + 1}. ${q.text}</div>`;
+                
+                if (q.type === 'single') {
+                    questionHtml += `<div class="options" id="options-${index}">`;
+                    q.options.forEach((opt, optIndex) => {
+                        questionHtml += `
+                            <label class="option">
+                                <input type="radio" name="q${index}" value="${optIndex}">
+                                ${opt}
+                            </label>
+                        `;
+                    });
+                    questionHtml += `</div>`;
+                } 
+                else if (q.type === 'multiple') {
+                    questionHtml += `<div class="options" id="options-${index}">`;
+                    q.options.forEach((opt, optIndex) => {
+                        questionHtml += `
+                            <label class="option">
+                                <input type="checkbox" name="q${index}-${optIndex}" value="${optIndex}">
+                                ${opt}
+                            </label>
+                        `;
+                    });
+                    questionHtml += `</div>`;
+                } 
+                else if (q.type === 'fill') {
+                    questionHtml += `
+                        <input type="text" class="fill-blank" id="fill-${index}" placeholder="Введите ответ...">
+                    `;
+                } 
+                else if (q.type === 'match') {
+                    questionHtml += `<div class="match-question" id="match-${index}">`;
+                    q.left.forEach((leftItem, idx) => {
+                        questionHtml += `
+                            <div class="match-row">
+                                <div class="match-item">${leftItem}</div>
+                                <div class="match-arrow">→</div>
+                                <input type="text" class="match-input" id="match-${index}-${idx}" placeholder="Буква" maxlength="1">
+                            </div>
+                        `;
+                    });
+                    questionHtml += `</div>`;
+                } 
+                else if (q.type === 'sequence') {
+                    questionHtml += `<div class="sequence-items" id="sequence-${index}">`;
+                    
+                    // Перемешиваем элементы для отображения
+                    const shuffled = [...q.items].map((item, idx) => ({text: item, originalIdx: idx}));
+                    for (let i = shuffled.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                    }
+                    
+                    shuffled.forEach((item, idx) => {
+                        questionHtml += `
+                            <div class="sequence-item">
+                                <div class="sequence-number">${idx + 1}</div>
+                                <div class="match-item">${item.text}</div>
+                                <select class="sequence-select" id="seq-${index}-${item.originalIdx}">
+                                    <option value="">Номер</option>
+                                    ${Array.from({length: q.items.length}, (_, i) => `<option value="${i}">${i + 1}</option>`).join('')}
+                                </select>
+                            </div>
+                        `;
+                    });
+                    questionHtml += `</div>`;
+                }
+                
+                questionHtml += `
+                    <div class="question-footer">
+                        <button class="check-btn" onclick="checkQuestion(${index})">Проверить</button>
+                    </div>
+                    <div class="explanation" id="expl-${index}"></div>
+                `;
+                
+                questionDiv.innerHTML = questionHtml;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Проверка отдельного вопроса
+        window.checkQuestion = function(qIndex) {
+            const question = testData.questions[qIndex];
+            const explDiv = document.getElementById(`expl-${qIndex}`);
+            let isCorrect = false;
+            let message = '';
+            
+            if (question.type === 'single') {
+                const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+                if (selected) {
+                    const selectedValue = parseInt(selected.value);
+                    isCorrect = selectedValue === question.correct;
+                    message = isCorrect ? '✅ Правильно!' : `❌ Неправильно. Правильный ответ: ${question.options[question.correct]}`;
+                    
+                    document.querySelectorAll(`input[name="q${qIndex}"]`).forEach((input, idx) => {
+                        const option = input.closest('.option');
+                        if (idx === question.correct) {
+                            option.classList.add('correct');
+                        } else if (input.checked && idx !== question.correct) {
+                            option.classList.add('incorrect');
+                        }
+                    });
+                } else {
+                    message = '⚠️ Выберите ответ';
+                }
+            } 
+            else if (question.type === 'multiple') {
+                const selected = [];
+                document.querySelectorAll(`input[name^="q${qIndex}-"]:checked`).forEach(input => {
+                    selected.push(parseInt(input.value));
+                });
+                
+                const correct = question.correct;
+                isCorrect = selected.length === correct.length && selected.every(val => correct.includes(val));
+                
+                if (selected.length === 0) {
+                    message = '⚠️ Выберите ответы';
+                } else {
+                    message = isCorrect ? '✅ Правильно!' : '❌ Неправильно.';
+                    
+                    document.querySelectorAll(`input[name^="q${qIndex}-"]`).forEach((input, idx) => {
+                        const option = input.closest('.option');
+                        if (question.correct.includes(idx)) {
+                            option.classList.add('correct');
+                        } else if (input.checked && !question.correct.includes(idx)) {
+                            option.classList.add('incorrect');
+                        }
+                    });
+                }
+            } 
+            else if (question.type === 'fill') {
+                const input = document.getElementById(`fill-${qIndex}`);
+                if (input) {
+                    const answer = input.value.trim().toLowerCase();
+                    const correct = question.correct.toLowerCase();
+                    isCorrect = answer === correct;
+                    message = isCorrect ? '✅ Правильно!' : `❌ Неправильно. Правильный ответ: ${question.correct}`;
+                    input.style.borderColor = isCorrect ? '#28a745' : '#dc3545';
+                }
+            } 
+            else if (question.type === 'match') {
+                const correct = question.correct;
+                const userAnswers = [];
+                let allFilled = true;
+                
+                for (let i = 0; i < question.left.length; i++) {
+                    const input = document.getElementById(`match-${qIndex}-${i}`);
+                    if (!input || input.value.trim() === '') {
+                        allFilled = false;
+                        break;
+                    }
+                    const val = input.value.trim().toUpperCase();
+                    userAnswers.push(`${i+1}-${val}`);
+                }
+                
+                if (!allFilled) {
+                    message = '⚠️ Заполните все соответствия';
+                } else {
+                    isCorrect = userAnswers.every((val, idx) => val === correct[idx]);
+                    message = isCorrect ? '✅ Правильно!' : '❌ Неправильно. Проверьте соответствия';
+                }
+            } 
+            else if (question.type === 'sequence') {
+                const userOrder = [];
+                for (let i = 0; i < question.items.length; i++) {
+                    const select = document.getElementById(`seq-${qIndex}-${i}`);
+                    if (select && select.value !== '') {
+                        userOrder.push(parseInt(select.value));
+                    }
+                }
+                
+                if (userOrder.length < question.items.length) {
+                    message = '⚠️ Укажите порядок для всех элементов';
+                } else {
+                    const unique = new Set(userOrder).size === question.items.length;
+                    if (!unique) {
+                        message = '⚠️ Номера не должны повторяться';
+                    } else {
+                        isCorrect = userOrder.every((pos, idx) => pos === question.correct[idx]);
+                        message = isCorrect ? '✅ Правильно!' : '❌ Неправильная последовательность';
+                    }
+                }
+            }
+            
+            explDiv.innerHTML = message;
+            explDiv.classList.add('show');
+        };
+
+        // Подсчет общего результата
+        window.calculateScore = function() {
+            let correctCount = 0;
+            
+            for (let i = 0; i < testData.questions.length; i++) {
+                const q = testData.questions[i];
+                let isCorrect = false;
+                
+                if (q.type === 'single') {
+                    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                    if (selected) {
+                        isCorrect = parseInt(selected.value) === q.correct;
+                    }
+                } 
+                else if (q.type === 'multiple') {
+                    const selected = [];
+                    document.querySelectorAll(`input[name^="q${i}-"]:checked`).forEach(input => {
+                        selected.push(parseInt(input.value));
+                    });
+                    const correct = q.correct;
+                    isCorrect = selected.length === correct.length && selected.every(val => correct.includes(val));
+                } 
+                else if (q.type === 'fill') {
+                    const input = document.getElementById(`fill-${i}`);
+                    if (input) {
+                        isCorrect = input.value.trim().toLowerCase() === q.correct.toLowerCase();
+                    }
+                } 
+                else if (q.type === 'match') {
+                    const correct = q.correct;
+                    const userAnswers = [];
+                    let allFilled = true;
+                    
+                    for (let j = 0; j < q.left.length; j++) {
+                        const input = document.getElementById(`match-${i}-${j}`);
+                        if (!input || input.value.trim() === '') {
+                            allFilled = false;
+                            break;
+                        }
+                        userAnswers.push(`${j+1}-${input.value.trim().toUpperCase()}`);
+                    }
+                    
+                    if (allFilled) {
+                        isCorrect = userAnswers.every((val, idx) => val === correct[idx]);
+                    }
+                } 
+                else if (q.type === 'sequence') {
+                    const userOrder = [];
+                    for (let j = 0; j < q.items.length; j++) {
+                        const select = document.getElementById(`seq-${i}-${j}`);
+                        if (select && select.value !== '') {
+                            userOrder.push(parseInt(select.value));
+                        }
+                    }
+                    
+                    if (userOrder.length === q.items.length) {
+                        const unique = new Set(userOrder).size === q.items.length;
+                        if (unique) {
+                            isCorrect = userOrder.every((pos, idx) => pos === q.correct[idx]);
+                        }
+                    }
+                }
+                
+                if (isCorrect) correctCount++;
+            }
+            
+            const scoreDisplay = document.getElementById('score-display');
+            const percentage = Math.round((correctCount / testData.questions.length) * 100);
+            const passed = correctCount >= 8;
+            
+            scoreDisplay.innerHTML = `
+                <strong>Результат: ${correctCount} из ${testData.questions.length} (${percentage}%)</strong><br>
+                <span style="color: ${passed ? '#28a745' : '#dc3545'}; font-size: 0.9em; margin-top: 10px; display: block;">
+                    ${passed ? '✅ Тест пройден!' : '❌ Тест не пройден. Нужно минимум 8 правильных ответов.'}
+                </span>
+            `;
+            
+            // Сохраняем результат
+            saveResult(correctCount, testData.questions.length, passed);
+        };
+
+        // Сброс теста
+        window.resetTest = function() {
+            if (confirm('Сбросить все ответы в этом тесте?')) {
+                location.reload();
+            }
+        };
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', renderTest);
+    </script>
+</body>
+</html>
